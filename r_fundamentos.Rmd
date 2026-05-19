@@ -1,0 +1,789 @@
+---
+title: "R Fundamentos - Notebook"
+output: html_notebook
+---
+
+# Linguagem R
+
+É uma linguagem de programação de alto nível, sendo utilizada principalmente nas seguintes áreas:
+
+-   Ciência, análise e engenharia de dados
+
+-   Inteligência Artificial
+
+-   Estatística e programação científica
+
+Seu foco é em **análise de dados**, englobando desde operações complexas de manipulação de dados, até visualização de dados, como prioritários. Logo comandos que realizam essas operações são por vezes tratados como cidadãos de primeira classe, prioritários, não necessitando importar bibliotecas diversas.
+
+É uma linguagem multiparadigmas. Dos vários paradigmas que suporta, os mais importantes no contexto desse tutorial são:
+
+-   Paradigma Imperativo
+
+-   Paradigma Procedural
+
+-   Paradigma Vetorial.
+
+-   Paradigma Orientado a Objetos.
+
+Em relação aos paradgimas, toda entidade criada em R é um objeto. Com a manipulação de dados como prioridade, o paradigma vetorial é posto em destaque, fazendo com que a linguagem R trate estruturas de dados vetoriais e operações neles como cidadãos de primeira classe, similar ao que acontece no APL.
+
+R é uma linguagem interpretada, o código é executado a partir do código fonte, linha por linha.
+
+## Hello World
+
+R é uma linguagem *case sensitive*, ou seja, escrever *A* é interpretado diferente de *a*.
+
+R possui um console iterativo (REPL), mas também pode ser executado via interpretação de arquivos inteiros.
+
+Cada linha de R aceita pode terminar ou não com ';'
+
+Um objeto que for criado, mas não for assinalado ou não estiver em um bloco de código será automaticamente imprimido na tela, entretanto você também pode forçar explícitamente uma impressão com `print()`
+
+```{r}
+# Comentários utilizam hashtag. Não há comentário multilinhas
+print("Ola")
+"Ola";
+
+# Utilize ; para múltiplos comandos em 1 linha
+print("Olá");"Ola" # Funciona!
+
+```
+
+## Tipos de dados
+
+Dado que toda entidade é uma classe, podemos verificar o tipo de dado dela com a função `class()`.
+
+#### Vetores
+
+É a estrutura de dado mais simples, tendo somente uma dimensão.
+
+Não há tipos de dados primitivos em R, somente vetores com um único elemento. Vetores de um ou mais elementos possuem a mesma classe
+
+Há um número limtado de vetores:
+
++------------------+---------------------------------------+---------------------+---------------------------------------------+
+| Tipos de vetores | Exemplo de vetores de 1 elemento      | Significado         | Delimitador                                 |
++==================+=======================================+=====================+=============================================+
+| Caractere        | 'olá' ou "Olá"\                       | Caractere ou String | Aspas duplas ou simples, tanto faz          |
+|                  | 'a' ou 'A'                            |                     |                                             |
++------------------+---------------------------------------+---------------------+---------------------------------------------+
+| Inteiro          | 23L e -23L                            | Número inteiro      | L após o número inteiro                     |
++------------------+---------------------------------------+---------------------+---------------------------------------------+
+| Numérico         | 23, 23.5, -23 e -23.5                 | Números Reais       | Número inteiro normal ou decimal com ponto. |
++------------------+---------------------------------------+---------------------+---------------------------------------------+
+| Complexo         | 2 + 3i                                | Números Complexos   | i na parte imaginária                       |
++------------------+---------------------------------------+---------------------+---------------------------------------------+
+| Lógico           | TRUE, FALSE ou NA (*Not Avaliable*)\* | Booleanos           | Em maíusculo                                |
++------------------+---------------------------------------+---------------------+---------------------------------------------+
+
+: Dados primitivos
+
+\* É possível abreviar TRUE para T e FALSE para F.
+
+```{r}
+class(TRUE)
+
+# Exercício: imprima as classes de um exemplo de cada um dos tipos de dado primitivo:
+
+```
+
+Vetores de números possuem todos os elementos sendo números, vetores de caracteres, todos caracteres, etc.
+
+Vetores carregam elementos de forma **sequencial** e **ordenada** (a ordem de elementos colocada é mantida, não quer dizer que a ordem é crescente ou decrescente).
+
+A forma padrão de se criar um vetor com mais de um elemento é a partir de seus items com a *função c*. \`c(1,2,3)\`
+
+```{r}
+c(1,2,3) # vetor numérico
+class(c(1,2,3))
+```
+
+```{r}
+# Exercício: Construa um vetor de strings
+
+```
+
+```{r}
+# Exercício: Observe o resultado
+c(1,2,3,c(4,5,6))
+# Discuta sobre a utilidade desse recurso.
+```
+
+Há também como criar vetores com sequências seguindo Progressões Aritméticas de passada $\pm1$:
+
+```{r}
+1:5
+5:1
+-10:3
+3.3:6.3
+3.3:6.2
+3.3:6.4
+```
+
+#### Fatores
+
+São objetos que carregam vetores e uma classificação discreta entre eles. Em outras palavras, carrega o vetor e sua cópia sem repetições. Similar a um *set* em outras linguagens.
+
+Podem ser construídos a partir de um vetor através da *função factor*.
+
+A classficação (cópia sem repetições) pode ser vista ao imprimir um fator ou ao utilizar a *função levels*. Ela estará ordenada de forma crescente por padrão.
+
+```{r}
+factor(c("b", "a", "a", "c"))
+
+levels(factor(c("b", "a", "a", "c")))
+```
+
+#### Listas
+
+Podem conter elementos de diferentes tipos dentro de si, nomeados componentes. Não precisam ser tipos de dados primitivos, podem ser outros objetos e até mesmo outras listas.
+
+Também são coleções sequenciais e ordenadas.
+
+Utilizamos a *função list* para criar listas a partir de seus elementos.
+
+```{r}
+list(1L,2.2,'olá')
+```
+
+```{r}
+#Exercício: Construa sua própria lista com seus dados nome e idade.
+```
+
+```{r}
+# Observe o resultado e discuta sobre a diferença com o vetor.
+list(1:5, 6:10)
+```
+
+#### Matrizes
+
+É uma estrutura de coleção de dados de duas dimensões.
+
+É uma coleção sequencial e ordenada.
+
+Seus elementos podem ser de tipos distintos, inclusive as colunas e linhas podem ter dados de tipos diferentes entre si.
+
+Utiliza-se a *função matriz* para criar matrizes. Essa função tem como parâmetros o número de linhas (*nrow*) e colunas (*ncol*).
+
+```{r}
+matrix(1:6, nrow=2, ncol=3)
+matrix(list(1L,2.2,'olá', TRUE), nrow = 2, ncol = 2)
+
+```
+
+Caso não haja elementos suficientes para criar a matriz, o programa coloca os dados a partir do início novamente, em ciclo. Isso gera um warning nas matrizes.
+
+```{r}
+# Wa caso não haja elementos suficientes.
+matrix(list(1L,2.2,'olá'), nrow = 1, ncol = 4)
+```
+
+```{r}
+#Exercício: Construa sua uma matriz de 2 linhas e 3 colunas a partir uma sequência de números de 1 a 6 em um vetor.
+```
+
+#### Arrays
+
+É uma coleção de dados com dimensão arbitrária, você decide quantas dimensões ela possui.
+
+É uma coleção sequencial e ordenada.
+
+Seus elementos podem ser de tipos distintos, inclusive as colunas e linhas podem ter dados de tipos diferentes entre si.
+
+Uma matriz é um array de 2 dimensões e por isso ao chamar `class()` com alguma matriz, recemos `matrix array`.
+
+```{r}
+# Construa uma matriz e chame a função class com ela de parâmetro.
+
+```
+
+Utiliza-se a *função array* construir arrays. Ela possui um parâmetro dim, onde colocamos as suas dimensões numéricas.
+
+Caso não haja elementos suficientes para criar o array, o programa coloca os dados a partir do início novamente, em ciclo, mas não gera aviso.
+
+```{r}
+'Uma dimensão'
+array(c(TRUE,FALSE,TRUE,FALSE), dim = 1)
+array(c(T,F,T,F), dim = 2)
+array(c(TRUE,FALSE,TRUE,FALSE), dim = c(3))
+"Duas dimensões"
+array(c(TRUE,FALSE,TRUE,FALSE), dim = c(3,1))
+'Três dimensões'
+array(c(TRUE,FALSE,TRUE,FALSE), dim = c(3,1,2))
+```
+
+```{r}
+#Exercício: Construa um array de 5 dimensões
+```
+
+#### DataFrames
+
+Assim como a matriz, data frames são coleções de dados de bidimensionais com linhas e colunas, mas possuem as seguintes diferenças:
+
+-   Dataframes devem ter todos os dados de uma coluna como vetores.
+-   Dataframes carregam mais metadados consigo.
+
+Dataframes também são sequenciais e ordenados.
+
+Dataframes são construídos a partir da *função data.frame*. A função tem como argumentos as colunas a serem construídas que devem utilizar o sinal de igual (`=`), não a seta (`<-`), para serem construídos.
+
+```{r}
+data.frame(
+  coluna1 = 1:3,
+  coluna2 = c("a", "b", "c"),
+  coluna3 = c(TRUE, FALSE, TRUE),
+  coluna4 = matrix(c(6:11), nrow=3, ncol=2), # deve ter 3 linhas obrigatoriamente para não dar erro
+  coluna5 = list(1:3,4:6)
+  
+) -> df3 # a matriz e a lista se transformam em vetor
+df3
+```
+
+## Variáveis
+
+As variáveis em R são:
+
+-   dinamicamente tipadas (podem mudar de tipo, não possuem um estático)
+
+-   Não precisam ter seus tipos declarados.
+
+-   Não precisam de declaração.
+
+-   Realizam definição por cópia, não por referência.
+
+Variáveis em R podem usar os símbolos `->` (seta) ou `=` (igual), mas por padrão utilizam a seta. A seta aponta para quem receberá o valor copiado e funciona em ambas as direções. Já o igual copia para a variável à esquerda, mas pode causar erros dependendo do contexto.
+
+```{r}
+l <- 1
+print(l)
+2 -> l
+print(l)
+```
+
+## Operações
+
+### Propagação de Operações / Operadores Vetorizados
+
+```{r}
+#Advinhe o resultado de cada expressão antes de executar o código.
+1 + 1
+1L + 2.2
+TRUE + 2 # TRUE = 1
+1:5 + 2.2
+#list(1,2,3,4,5) + 2 # erro
+matrix(1:6, nrow=2, ncol=3) + 3
+array(1:6, dim=2:3) + 3
+#factor(c(1,2,1,3)) + 3 Erro
+data.frame(coluna1=1:3, coluna2=4:6)+3
+
+```
+
+Todos os operadores a serem apresentados em seguida se propagam há não ser se explícitamente dito o contrário. Essa característica de operadores funcionarem sem complicações em com coleções de objetos é típico de linguagens que priorizam programação vetorial, já que é comum ao trabalhar com vetores realizar operações entre vetores e vetores ou vetores e escalares.
+
+```{r}
+# Escreva uma soma entre dois dataframes de tamanhos iguais.
+```
+
+A Linguagem R por padrão também traduz operações entre vetores de mesmo tamanho, realizando a operação nos elementos na posição x de cada vetor.
+
+Essa vetorização é implementada através de um sistema de ciclo / reciclagem, assim como já visto anteriormente na construção de estruturas de dados. A soma de um vetor de 5 elementos com um de 3 elementos somaria os 3 primeiros elementos de cada vetor normalmente, mas somaria os elementos 4 e 5 do primeiro vetor com os elementos 1 e 2 do segundo vetor devido ao comportamento de ciclo. A soma de um vetor com um número escalar soma todos os elementos do vetor porque ficamos voltando no número escalar sempre, em ciclo.
+
+```{r}
+# Realize uma soma entre 1:5 e 0:1 e veja o resultado.
+```
+
+### Operadores Aritméticos
+
++--------------+-----------------+--------------+
+| Operador     | Significado     | Exemplo      |
++==============+=================+==============+
+| \+           | Soma            | `x + y`      |
+|              |                 |              |
+|              |                 | `+x`         |
++--------------+-----------------+--------------+
+| \-           | Subtração       | `x - y`      |
+|              |                 |              |
+|              |                 | `-x`         |
++--------------+-----------------+--------------+
+| \*           | Multiplicação   | `x * y`      |
++--------------+-----------------+--------------+
+| /            | Divisão         | `x / y`      |
++--------------+-----------------+--------------+
+| \^           | Exponenciação   | `x ^ y`      |
++--------------+-----------------+--------------+
+| %%           | Módulo / Resto  | `x %% y`     |
++--------------+-----------------+--------------+
+| %/%          | Divisão Inteira | `x %/% y`    |
++--------------+-----------------+--------------+
+
+Observação: operadores envoltos de porcentagens são **operadores customizados**, criados em algum lugar na biblioteca padrão da linguagem, em pacotes externos que foram importados ou pelo próprio usuário. Todo operador criado pelo usuário fica assim. Não é de escopo desse tutorial a criação de operadores customizáveis, entretanto eles são bastantes comuns quando se estiver mexendo com pacotes.
+
+```{r}
+# Observe os limites precisão
+10 / 3
+```
+
+```{r}
+# Exercício: em 1 linha, faça um vetor de -5 a -1 utilizando somente o operador unário menos (-) uma única vez. Não use use sua forma binária.
+```
+
+```{r}
+x <- data.frame(coluna1=1:3, coluna2=4:6)+3
+# Em 1 linha, para cada elemento de x, faça o seu quadrado, ou seja i ^ 2, mas sem utilizar o operador da exponenciação.
+```
+
+```{r}
+x <- data.frame(coluna1=1:3, coluna2=4:6)
+# Em 1 linha, para cada elemento de x, faça 2i + 3
+```
+
+Ainda há outras funções que fazem
+
+### Operadores Relacionais
+
+| Operador | Significado        | Exemplo  |
+|----------|--------------------|----------|
+| ==       | Igual a            | `x == y` |
+| !=       | Diferente a        | `x != y` |
+| \>       | Maior que          | `x > y`  |
+| \<       | Menor que          | `x < y`  |
+| \>=      | Maior ou igual que | `x >= y` |
+| \<=      | Menor ou igual que | `x <= y` |
+
+```{r}
+# Faça uma máscara no vetor 1:5 para selecionar somente o número 2. 
+```
+
+### Operadores Lógicos (que não se propaga)
+
+| Operador | Significado | Exemplo         |
+|----------|-------------|-----------------|
+| &&       | AND         | `TRUE && FALSE` |
+| \|\|     | OR          | `TRUE || FALSE` |
+
+Ao usar esses operadores com vetores, eles geram erro.
+
+Esses operadores também são "circuitos curtos", ou operadores preguiçosos: um && não vai ler o segundo argumento se o primeiro for FALSE, porque independente do segundo argumento, o resultado será FALSE.
+
+### Operadores Lógicos (que se propaga)
+
++--------------+--------------+--------------------------------+
+| Operador     | Significado  | Exemplo                        |
++==============+==============+================================+
+| &            | AND          | `c(TRUE, FALSE, TRUE) & FALSE` |
++--------------+--------------+--------------------------------+
+| \|\|         | OR           | `c(TRUE, FALSE, TRUE) | TRUE`  |
++--------------+--------------+--------------------------------+
+| !            | NOT          | `! TRUE`                       |
+|              |              |                                |
+|              |              | `! c(TRUE, FALSE, TRUE)`       |
++--------------+--------------+--------------------------------+
+
+Ainda há funções que realizam operações que poderiam estar em operadores lógicos, como a *função xor*.
+
+Também há funções úteis quando se trabalha com operadores lógicos, como as *funções isTRUE e isFALSE*.
+
+### E os Operadores Bitwise?
+
+Operações bitwise realizam as operações bit a bit.
+
+Não há operadores alocados para eles, mas é possível chamá-los através de funções:
+
+-   `bitwOr(a,b)`
+
+-   `bitwAnd(a,b)`
+
+-   `bitwNot(valor)`
+
+-   `bitXor(a,b)`
+
+-   `bitwShiftL(valor, shift)`
+
+-   `bitwShiftR(valor, shift)`
+
+### Operadores Típicos de Coleções de Objetos
+
+#### Operadores de Subconjuntos (`[ ]`, `[[ ]]` e `$)`
+
+O operador `[ ]` é utilizado na maioria das linguagens para acesso e modificação de elementos de um vetor. Em R, isso também acontece, mas esse operador acaba tendo mais utilidades.
+
+Podemos utilizar dentro do operador `[ ]` os seguintes objetos:
+
+-   **Números positivos**, serão utilizados como índices para operações de acesso e modificação.
+
+-   **Números negativos**, serão utilizados como índices para operações de remoção de elementos com aqueles índices. Retorna-se uma cópia da estrutura sem os elementos de índices marcados como negativo.
+
+-   **Caracteres**, serão utilizados especialmente em estruturas nomeadas, como dataframes, para acessá-las pelos nomes.
+
+-   **Vazio** (`[ ]`), o que retorna todos os elementos ou componentes possíveis de serem acessados.
+
+-   **Vetores de números ou caracteres**. Serão utilizados como sequências de índices/nomes a serem acessados/não acessadas. As operações a serem realizadas para cada elemento dependerão se os números são negativos ou positivos.
+
+Há também valores atípicos, como:
+
+-   Objeto NULL ou só o número 0, o que retorna uma estrutura vazia: *tipo(0)*.
+
+As estruturas sequenciais e ordenadas (ou seja, todas as estruturas vistas até então), podem ter seus elementos acessados via índice ou vetores de índices. O índice em R começa em 1, visto a proximidade que a linguagem R tem com a matemática e a estatística. Linguagens que começam com índice 0 normalmente fazem isso visando aritmética de ponteiros.
+
+```{r}
+# Exercício: faça um vetor numérico, guarde-o na variável v e realize acessos e remoções nessa variável através de índices positivos, negativos
+```
+
+```{r}
+# Exercício: modifique um elemento do vetor utilizando índices.
+```
+
+Listas, entretanto, devem ser acessadas através do operador `[[ ]]`. Isso acontece por guardarem componentes, não valores de fato. Listas são estruturas recursivas e toda estrutura recursiva ou baseada em lista deve ser acessada via operador `[[ ]]`.
+
+O operador `[[ ]]` entretanto possui mais algumas restrições próprias:
+
+-   Pode acessar somente um elemento por vez (vetores ganham outra função nesse operador).
+
+-   Não aceita parâmetro vazio (`[[ ]]`).
+
+O operador `[[ ]]` também pode ser usado em estruturas atômicas (o oposto de recursivo), como vetores e fatores, mas, como acabamos de ver, é menos flexível.
+
+```{r}
+l <- list(1,2,3)
+# Acesse a lista
+```
+
+```{r}
+l <- list(1,2,3)
+"Retorno 1"
+l[1]
+"Retorno 2"
+l[1][1]
+"Retorno 3"
+l[1][1][1]
+"Classe:"
+class(l[1][1][1])
+```
+
+Podemos acessar estruturas multidimensionais ao colocar mais parâmetros nos operadores `[ ]` e `[[ ]]`.
+
+É importante notar que a sequência é a mesma da criação das estruturas:
+
+1.  linha
+
+2.  coluna
+
+3.  ...
+
+Matrizes e arrays construídos a partir de vetores devem ser acessados como vetores enquanto aqueles criados a partir de listas devem ser acessados como listas.
+
+```{r}
+array(1:6, dim=c(2,3))[1,1]
+array(list(1,2,3,4,5,6), dim=c(2,3))[1,1] # Errado
+array(list(1,2,3,4,5,6), dim=c(2,3))[[1,1]]
+```
+
+Já dataframes funcionam diferente para fins de usabilidade e compatibilidade. Dataframes são muito utilizados por programadores de R e por isso precisam de facilidade.
+
+Para acessar elementos, aceitam ambos os operadores:
+
+```{r}
+df <- data.frame(
+  coluna1 = 1:3,
+  coluna2 = c("a", "b", "c"),
+  coluna3 = c(TRUE, FALSE, TRUE)
+)
+df
+df[2,"coluna1"]
+df[2,1]
+df[[2,1]]
+```
+
+Para acessar colunas:
+
+```{r}
+df <- data.frame(
+  coluna1 = 1:3,
+  coluna2 = c("a", "b", "c"),
+  coluna3 = c(TRUE, FALSE, TRUE)
+)
+df["coluna1"] # Retorna a coluna como data.frame
+df[["coluna1"]] # Retorna a coluna como vetor
+df$coluna1 # Retorna a coluna como vetor
+
+df[1] # coluna1 é numerada como 1 internamente.
+```
+
+O operador `$` é igual ao `[[ ]]`, mas só funciona para campos nomeados.
+
+É possível utilizar a flexibilidade do operador `[ ]` aceitar um parâmetro vazio para selecionar uma linha inteira:
+
+```{r}
+df <- data.frame(
+  coluna1 = 1:3,
+  coluna2 = c("a", "b", "c"),
+  coluna3 = c(TRUE, FALSE, TRUE)
+)
+df[1,] # acesso linha x coluna
+```
+
+#### Operações de adição
+
+Há como adicionar linhas e colunas em coleções de objetos simplismente adicionando valores em índices e nomes que não existem
+
+```{r}
+v <- c(1,2,3)
+# Adicione um número no índice 4 e outro no índice 6 e imprima o vetor novamente.
+```
+
+```{r}
+df <- data.frame(
+  coluna1 = 1:3,
+  coluna2 = c("a", "b", "c"),
+  coluna3 = c(TRUE, FALSE, TRUE)
+)
+# Adicione uma "coluna4" com mais 4 elementos e veja o resultado.
+```
+
+Há também funções para isso. São bem famosas em estruturas bidimensionaisas funções `rbind` (adiciona linhas / rows) e `cbind` (adiciona colunas).
+
+```{r}
+a <- array(c(1:4), dim=c(2,2))
+cbind(a,c(1,3))
+rbind(a,c(1,3))
+```
+
+Com isso, todas as operações comuns em linguagens, assim como o CRUD nas coleções de dados, foram cobertas. Nem todas foram separadas bonitinho em tópicos, mas todas estão aí espalhadas em algum dos tópicos.
+
+#### Operador "está contido" e "pertence"
+
+Ambos os operadores ⊂ e ∋ são representados em R pelo operador customizado `%in%`. O operador checa se uma estrutura pertence a outra.
+
+```{r}
+# Produza um exemplo 
+```
+
+## Estruturas de controle
+
+### Estruturas de Decisão
+
+Igual o C e Java
+
+```{r}
+# Faça exemplos
+```
+
+### Estruturas de Repetição
+
+O `while` é idêntico ao do C e Java, mas não há `do while`.
+
+```{r}
+# Faça um exemplo
+```
+
+O `for` é parecido com python, ou seja, um repetição para cada elemento de uma coleção de dados. Entretanto usa chaves como C e Java. O range do Python seria o vetor de sequência do R (`x:y`).
+
+```{r}
+# Faça um exemplo
+```
+
+Há um `break`, mas o continue se chama `next`.
+
+```{r}
+# Faça um exemplo
+```
+
+Há uma terceira forma de loop chamada `repeat`. Ela não possui condição e é executada até encontrar um `break`.
+
+```{r}
+contador <- 1
+repeat {
+  print(contador)
+  if (contador >= 5)
+  {
+    break
+  }
+  contador <- contador + 1 # R não tem += ou ++
+}
+```
+
+## Funções
+
+### Criando e Utilizando funções
+
+As funções em R são **anônimas por padrão**.
+
+Em R, **funções são objetos** por si só.
+
+```{r}
+class(\(x) x + 1) # Classe de uma função anônima/lambda
+```
+
+Uma das vantagens de serem objetos é que funções podem ser guardadas em variáveis.
+
+```{r}
+func1 <- function(x, y) {
+  z <- 3 * x + 2 * y
+  return(z)
+}
+func1(5,7)
+```
+
+Funções também podem ser chamadas localmente ao colocá-la envolta de parênteses.
+
+```{r}
+(function(x, y) {
+  z <- 3 * x + 2 * y
+  return(z)
+})(5,7)
+```
+
+Funções também podem ter uma anotação simplificada que remete ao lambda, através da barra reversa (`\`) no lugar da palavra `function`:
+
+```{r}
+func1 <- \(x, y) {
+  z <- 3 * x + 2 * y
+  return(z)
+}
+func1(5,7)
+```
+
+```{r}
+(\(x, y) {
+  z <- 3 * x + 2 * y
+  return(z)
+})(5,7)
+```
+
+Parâmetros são passados por cópia, assim como variáveis.
+
+Funções que pedem n argumentos precisam de n argumentos para serem executadas. É possível realizar um *currying* das linguagens funcionais, mas ela não vem como primeira classe para a linguagem. Nota: "currying, uma técnica que aplica uma função aos seus argumentos um de cada vez, com cada aplicação retornando uma nova função que aceita o argumento seguinte." (Wikipedia).
+
+Funções possuem a questão de parâmetros posicionais e nomeados/com valor padrão igual ao Python.
+
+Funções retornam valores com a função `return`. Há retorno de funções em situações semelhantes ao do print automático.
+
+Funções serem objetos também permitem que elas sejam usadas como argumentos e retornos de outras funções, tornando assim possível funções de alta ordem.
+
+```{r}
+# Parâmetros com valores padrão
+func1 <- \(x=1, y=1) {
+  z <- 3 * x + 2 * y
+  return(z)
+}
+func1(5,y=7)
+func1(x=5,7)
+func1(y=7,x=5)
+# Modifique essa célula e tente exemplos com e sem parâmetros com padrão.
+```
+
+```{r}
+# Retorno sem return
+(\(x, y) {
+  z <- 3 * x + 2 * y
+  z
+})(5,7)
+```
+
+```{r}
+(\(x,y) 3 * x + 2 * y)(5,7)
+# (\(x,y) 3 * x + 2 * y)(5) - Erro, não aceita currying por padrão.
+```
+
+```{r}
+x <- (\(x) (\(y)3 * x + 2 * y))
+# x(5,7) - Dá erro
+x(5)(7) # claramente não é feito para currying que nem haskell.
+```
+
+Funções também aceitam parâmetros indefinidos (...), mas isso não é tópico desse tutorial.
+
+### Compondo Funções
+
+Funções são uma parte essencial da linguagem R. Muitas coisas estão implementadas como funções em R, diferente de outras linguagens que tentam implementá-las como operadores ou atributos.
+
+Por sinal, é um costume em R, utilizar funções para acessar e modificar atributos de objetos.
+
+O excesso de funções para tudo cria um problema similar ao de outras linguagens funcionais: é verboso e pouco intuitivo chamar função dentro de função dentro de função: `func3(func2(func1(x,2),76))`. Para lidar com isso, Haskell facilitiva a composição de funções e é isso que também acontecerá aqui em R. A composição de funções é realizada pelo operador pipe ("cano", em português), representado como \|\>. Faremos a função anterior como `x |> func1(2) |> func2(76) |> func3` . Perceba a melhora de legibilidade e como podemos normalmente ler da esquerda para direita.
+
+O uso de composição de funções em R é extremamente comum, assim como o uso de composição em linguagens funcionais similares.
+
+**Curiosidade importante**: em R, o operador *pipe* não era nativo da linguagem, mas sim de uma biblioteca chamada *magrittr*. Sua implementação nativa em R é recente e por isso muitos ainda usam a biblioteca. A biblioteca implementava a composição através do operador customizado `%>%`, então caso veja esse símbolo na internet, saberá que se trata de composição de funções também.
+
+Devido a esse costume de alguns desenvolvedores utilizarem a biblioteca, é necessário habilitar o operador nativo de composição no RStudio:
+
+![](images/clipboard-855557305.png)
+
+### Funções de conversão de tipos
+
+(talvez transformar em outro arquivo...)
+
+Podemos alterar qualquer dado de tipo x para tipo y através de `as.TypeY()`. Troque TypeY pelo tipo que você quer transformar.
+
+```{r}
+# 
+as.character(1:5)
+as.numeric(c("10", "001", "-5.5"))
+as.logical(c(1,0,1))
+as.factor(c(3,3,2,1,1,1,0))
+as.list(1,2,3,4)
+
+exemplo_matriz <- as.matrix(1:6)
+exemplo_matriz
+dim(exemplo_matriz) <- c(2,3)
+exemplo_matriz
+
+exemplo_array <- as.array(1:6)
+exemplo_array
+dim(exemplo_array) <- c(2,3)
+exemplo_array
+
+exemplo_df <- as.data.frame(1:6)
+exemplo_df
+exemplo_df["coluna2"] <- 4:6
+exemplo_df <- exemplo_df[-(4:6),]
+exemplo_df
+```
+
+### Funções de Análise de Dados de DataFrames
+
+```{r}
+df <- data.frame(
+  coluna1 = 14:16,
+  coluna2 = c('a','b','c')
+)
+length(df)
+dim(df)
+colnames(df)
+"ESTRUTURA"
+str(df)
+head(df, n=2)
+tail(df, n=2)
+"SUMÁRIO"
+summary(df)
+View(df) # abre um visualizador de planilha
+
+```
+
+## Pacotes
+
+Pacotes são conjuntos de código externo em R que podem ser importados para o seu próprio código, facilitando reutilização. Pacotes podem carregar funcionalidades customizadas, datasets tratados, outros pacotes menores, etc.
+
+Entre os pacotes mais famosos, estão:
+
+-   [magrittr](https://magrittr.tidyverse.org/), que disponibiliza o operador pipe já mencionado e outras variações.
+
+<!-- -->
+
+-   [tidyverse](https://tidyverse.org/), uma coleção de pacotes para ciência de dados, com destaque para:
+
+    -   dplyr, para manipulação de dados.
+
+    -   ggplot2, para visualização de dados.
+
+-   [janitor](https://cran.r-project.org/web/packages/janitor/janitor.pdf), para limpeza de dados.
+
+## Referências
+
+-   <https://cran.r-project.org/doc/manuals/r-release/R-intro.pdf> 
+
+-   <https://www.w3schools.com/r/default.asp>
+
+-   <https://r4ds.hadley.nz/> em inglês, <https://pt.r4ds.hadley.nz/> em português.
+
+-   <https://www.estrategiaconcursos.com.br/blog/ciencia-dados-linguagem-r-esquematizada/#> 
